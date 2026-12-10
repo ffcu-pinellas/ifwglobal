@@ -17,6 +17,9 @@ DirectoryIndex index.php index.html
     RewriteEngine On
     RewriteBase /
 
+    # Fix asset paths for /asset-recovery/ subpages: map to site root wp-content/wp-includes
+    RewriteRule ^asset-recovery/(wp-(?:content|includes)/.*)$ /$1 [L,NC]
+
     # Block direct web access to Git repository metadata
     RewriteRule ^\.git(?:/|$) - [F,L,NC]
 
