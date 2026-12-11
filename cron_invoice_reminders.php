@@ -1,4 +1,5 @@
 <?php
+ob_start();
 // cron_invoice_reminders.php
 // Automated background processor for invoice payment reminders and overdue late fee notices.
 // Can be run via Server Crontab (e.g. 0 */4 * * * php /path/to/cron_invoice_reminders.php)
@@ -301,3 +302,7 @@ if ($is_cli) {
     header('Content-Type: application/json');
     echo json_encode(['status' => 'success', 'reminders_sent' => $reminders_sent, 'timestamp' => gmdate('Y-m-d H:i:s')]);
 }
+
+
+ob_end_clean();
+echo "OK\n";

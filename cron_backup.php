@@ -1,4 +1,5 @@
 <?php
+ob_start();
 // cron_backup.php
 // This script should be run via a cron job on the server (e.g., weekly)
 // 0 0 * * 0 php /path/to/public_html/cron_backup.php
@@ -80,4 +81,6 @@ if (count($files) > 4) {
 }
 
 echo "Backup generated successfully: $backup_name\n";
+ob_end_clean();
+echo "OK\n";
 ?>

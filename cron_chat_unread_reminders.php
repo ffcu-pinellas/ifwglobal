@@ -1,4 +1,5 @@
 <?php
+ob_start();
 // cron_chat_unread_reminders.php
 // Sends email reminders for unread chat messages older than 15 minutes (without exposing message content)
 // Schedule: */15 * * * * php /path/to/cron_chat_unread_reminders.php
@@ -156,3 +157,7 @@ if ($is_cli) {
 }
 
 echo json_encode(['status' => 'ok', 'reminders_sent' => $reminders_sent]);
+
+
+ob_end_clean();
+echo "OK\n";

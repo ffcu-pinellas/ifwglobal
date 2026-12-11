@@ -1,4 +1,5 @@
 <?php
+ob_start();
 // cron_sla_monitor.php
 // Run this file via a cron job (e.g. every 10 or 15 minutes) or call it dynamically.
 
@@ -169,4 +170,6 @@ try {
 }
 
 echo "SLA Monitor run completed. Sent $emails_sent alert emails.\n";
+ob_end_clean();
+echo "OK\n";
 ?>
